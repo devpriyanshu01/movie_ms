@@ -26,6 +26,7 @@ func (h *Handler) GetMetadata(w http.ResponseWriter, req *http.Request) {
 		w.WriteHeader(http.StatusBadRequest)
 		return
 	}
+	
 	ctx := req.Context()
 	m, err := h.ctrl.Get(ctx, id)
 	if err != nil && errors.Is(err, metadata.ErrNotFound) {
