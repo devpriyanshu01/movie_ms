@@ -24,7 +24,7 @@ func New(ctrl *rating.Controller) *Handler {
 }
 
 func (h *Handler) GetAggregateRating(ctx context.Context, req *gen.GetAggregateRatingRequest) (*gen.GetAggregateRatingResponse, error) {
-	if req == nil || req.RecordId == "" || req.RecordType == 0 {
+	if req == nil || req.RecordId == "" || req.RecordType == "" {
 		return nil, status.Errorf(codes.InvalidArgument, "nil req or empty id/type")
 	}
 

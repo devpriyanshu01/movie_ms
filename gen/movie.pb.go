@@ -232,7 +232,7 @@ func (x *GetMetadataResponse) GetMetadata() *Metadata {
 type GetAggregateRatingRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	RecordId      string                 `protobuf:"bytes,1,opt,name=record_id,json=recordId,proto3" json:"record_id,omitempty"`
-	RecordType    int32                  `protobuf:"varint,2,opt,name=record_type,json=recordType,proto3" json:"record_type,omitempty"`
+	RecordType    string                 `protobuf:"bytes,2,opt,name=record_type,json=recordType,proto3" json:"record_type,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -274,11 +274,11 @@ func (x *GetAggregateRatingRequest) GetRecordId() string {
 	return ""
 }
 
-func (x *GetAggregateRatingRequest) GetRecordType() int32 {
+func (x *GetAggregateRatingRequest) GetRecordType() string {
 	if x != nil {
 		return x.RecordType
 	}
-	return 0
+	return ""
 }
 
 type GetAggregateRatingResponse struct {
@@ -536,7 +536,7 @@ const file_movie_proto_rawDesc = "" +
 	"\bmetadata\x18\x01 \x01(\v2\t.MetadataR\bmetadata\"Y\n" +
 	"\x19GetAggregateRatingRequest\x12\x1b\n" +
 	"\trecord_id\x18\x01 \x01(\tR\brecordId\x12\x1f\n" +
-	"\vrecord_type\x18\x02 \x01(\x05R\n" +
+	"\vrecord_type\x18\x02 \x01(\tR\n" +
 	"recordType\"?\n" +
 	"\x1aGetAggregateRatingResponse\x12!\n" +
 	"\frating_value\x18\x01 \x01(\x01R\vratingValue\"\x8c\x01\n" +
