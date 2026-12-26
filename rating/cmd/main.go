@@ -5,14 +5,20 @@ import (
 	"flag"
 	"fmt"
 	"log"
-	"net/http"
+	"net"
 	"time"
 
-	httpHandler "movieapp/rating/internal/handler/http"
+	"movieapp/gen"
 	"movieapp/pkg/discovery"
 	"movieapp/pkg/discovery/consul"
 	"movieapp/rating/internal/controller/rating"
+
+	// "movieapp/rating/internal/handler/grpc"
+	grpcHandler "movieapp/rating/internal/handler/grpc"
+	// httpHandler "movieapp/rating/internal/handler/http"
 	"movieapp/rating/internal/repository/memory"
+
+	"google.golang.org/grpc"
 )
 
 // func main() {
@@ -54,9 +60,21 @@ func main() {
 	defer registry.Deregister(ctx, instanceID, serviceName)
 	repo := memory.New()
 	ctrl := rating.New(repo)
-	h := httpHandler.New(ctrl)
-	http.Handle("/rating", http.HandlerFunc(h.Handle))
-	if err := http.ListenAndServe(fmt.Sprintf(":%d", port), nil); err != nil {
+	// h := httpHandler.New(ctrl)
+	// http.Handle("/rating", http.HandlerFunc(h.Handle))
+	// if err := http.ListenAndServe(fmt.Sprintf(":%d", port), nil); err != nil {
+	// panic(err)
+	// }
+	h := grpcHandler.New(ctrl)
+	lis, err := net.Listen("tcp", "localhost:8082")
+	if err != nil {
+		log.Fatalf("failed to listen: %v", err)
+	}
+
+	srv := grpc.NewServer()
+
+	gen.RegisterRatingServiceServer(srv, h)
+	if err := srv.Serve(lis); err != nil {
 		panic(err)
 	}
 }
